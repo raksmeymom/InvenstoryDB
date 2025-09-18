@@ -1,14 +1,13 @@
 ﻿using System;
 using System.Data;
-using System.Data.SqlClient;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;  // ✅ Use only this one
 
 namespace InvenstoryDB
 {
     public partial class Manage_User : Form
     {
-        // ✅ Connection String (Change for your own SQL Server)
+        // ✅ Connection String (Change to your SQL Server)
         string connectionString = "Server=MSI;Database=InventoryDB;Trusted_Connection=True;TrustServerCertificate=true;";
 
         public Manage_User()
@@ -34,9 +33,7 @@ namespace InvenstoryDB
         {
             if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
             {
-                e.Handled = true;
-                MessageBox.Show("⚠️ Password must be numbers only!", "Validation",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                e.Handled = true; // ❌ Block non-numeric
             }
         }
 
@@ -55,13 +52,12 @@ namespace InvenstoryDB
                     da.Fill(dt);
 
                     dataGridView1.Rows.Clear();
-                    int rowNumber = 1;
                     foreach (DataRow row in dt.Rows)
                     {
                         dataGridView1.Rows.Add(
-                            rowNumber++,                    // បង្ហាញលេខ 1,2,3...
+                            row["id"],
                             row["username"],
-                            row["password"],
+                            row["password"],   // password stored in DB
                             row["firstname"],
                             row["lastname"]
                         );
@@ -73,7 +69,6 @@ namespace InvenstoryDB
                 }
             }
         }
-
 
         // ======================
         // Validation Function
@@ -217,7 +212,6 @@ namespace InvenstoryDB
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("✅ User Deleted Successfully!");
                     LoadUsers();
-                    ClearForm();
                 }
                 catch (Exception ex)
                 {
@@ -234,14 +228,13 @@ namespace InvenstoryDB
             if (e.RowIndex >= 0 && e.RowIndex < dataGridView1.Rows.Count)
             {
                 DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
-                btn_id.Text = row.Cells["id"].Value?.ToString();
-                btn_username.Text = row.Cells["Username"].Value?.ToString();
-                btn_password.Text = row.Cells["password"].Value?.ToString();
-                btn_firstname.Text = row.Cells["firstname"].Value?.ToString();
-                btn_lastname.Text = row.Cells["lastname"].Value?.ToString();
+                btn_id.Text = row.Cells[0].Value?.ToString();
+                btn_username.Text = row.Cells[1].Value?.ToString();
+                btn_password.Text = row.Cells[2].Value?.ToString();
+                btn_firstname.Text = row.Cells[3].Value?.ToString();
+                btn_lastname.Text = row.Cells[4].Value?.ToString();
             }
         }
-
 
         // ======================
         // Clear Form
@@ -253,6 +246,11 @@ namespace InvenstoryDB
             btn_password.Clear();
             btn_firstname.Clear();
             btn_lastname.Clear();
+        }
+
+        private void Manage_User_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

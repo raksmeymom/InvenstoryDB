@@ -59,7 +59,6 @@
             label1.Size = new Size(130, 20);
             label1.TabIndex = 0;
             label1.Text = "User Management";
-            //label1.Click += label1_Click;
             // 
             // label2
             // 
@@ -69,7 +68,6 @@
             label2.Size = new Size(24, 20);
             label2.TabIndex = 1;
             label2.Text = "ID";
-            //label2.Click += label2_Click;
             // 
             // label3
             // 
@@ -79,7 +77,6 @@
             label3.Size = new Size(70, 20);
             label3.TabIndex = 2;
             label3.Text = "Password";
-            //label3.Click += label3_Click;
             // 
             // label4
             // 
@@ -89,7 +86,6 @@
             label4.Size = new Size(79, 20);
             label4.TabIndex = 3;
             label4.Text = "Last Name";
-            //label4.Click += label4_Click;
             // 
             // btn_id
             // 
@@ -97,7 +93,6 @@
             btn_id.Name = "btn_id";
             btn_id.Size = new Size(252, 27);
             btn_id.TabIndex = 4;
-            //btn_id.TextChanged += btn_id_TextChanged;
             // 
             // btn_password
             // 
@@ -105,7 +100,6 @@
             btn_password.Name = "btn_password";
             btn_password.Size = new Size(252, 27);
             btn_password.TabIndex = 5;
-            //btn_password.TextChanged += btn_password_TextChanged;
             // 
             // btn_lastname
             // 
@@ -113,7 +107,6 @@
             btn_lastname.Name = "btn_lastname";
             btn_lastname.Size = new Size(252, 27);
             btn_lastname.TabIndex = 6;
-            //btn_lastname.TextChanged += btn_lastname_TextChanged;
             // 
             // btn_username
             // 
@@ -121,8 +114,7 @@
             btn_username.Name = "btn_username";
             btn_username.Size = new Size(252, 27);
             btn_username.TabIndex = 8;
-            //btn_username.TextChanged += btn_username_TextChanged;
-            //// 
+            // 
             // label5
             // 
             label5.AutoSize = true;
@@ -131,7 +123,6 @@
             label5.Size = new Size(75, 20);
             label5.TabIndex = 7;
             label5.Text = "Username";
-            //label5.Click += label5_Click;
             // 
             // btn_firstname
             // 
@@ -139,7 +130,6 @@
             btn_firstname.Name = "btn_firstname";
             btn_firstname.Size = new Size(252, 27);
             btn_firstname.TabIndex = 10;
-            //btn_firstname.TextChanged += btn_firstname_TextChanged;
             // 
             // label6
             // 
@@ -149,7 +139,6 @@
             label6.Size = new Size(80, 20);
             label6.TabIndex = 9;
             label6.Text = "First Name";
-            //label6.Click += label6_Click;
             // 
             // btn_add
             // 
@@ -191,8 +180,6 @@
             dataGridView1.Size = new Size(678, 280);
             dataGridView1.TabIndex = 14;
             dataGridView1.CellContentClick += dataGridView1_CellClick;
-            
-
             // 
             // id
             // 
@@ -233,7 +220,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 686);
+            ClientSize = new Size(1048, 686);
             Controls.Add(dataGridView1);
             Controls.Add(btn_delete);
             Controls.Add(btn_update);
@@ -251,6 +238,7 @@
             Controls.Add(label1);
             Name = "Manage_User";
             Text = "Manage_User";
+            Load += Manage_User_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();

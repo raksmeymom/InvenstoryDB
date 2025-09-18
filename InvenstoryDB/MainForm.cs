@@ -71,6 +71,10 @@ namespace InvenstoryDB
 
         private void userToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
+            Manage_User invForm = new Manage_User();
+            invForm.MdiParent = this; // Make it a child of MainForm
+            invForm.Show();
             MessageBox.Show("User Management clicked");
         }
 
